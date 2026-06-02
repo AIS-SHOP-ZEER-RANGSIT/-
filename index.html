@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucky Numbers | มหาเบอร์มงคล เปลี่ยนชีวิต</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --cms-color-primary: #73c23a;
+            --cms-color-primary600: #64b232;
+            --cms-color-darkestGrey: #1a1a1a;
+            --cms-color-darkGray: #555555;
+            --gold-primary: #B38728;
+            --gold-light: #D4AF37;
+            --gold-gradient: linear-gradient(135deg, #BF953F, #AA771C, #B38728);
+            --bg-light: #FFFFFF;
+            --bg-accent: #F9FBF8;
+            --transition-smooth: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+            --shadow-premium: 0 20px 40px rgba(0, 0, 0, 0.05);
+            --shadow-box: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        @font-face {
+            font-family: 'DB Heavent';
+            src: local('DB Heavent'), local('Prompt');
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--cms-color-darkestGrey);
+            font-family: "DB Heavent", "Prompt", sans-serif;
+            font-size: clamp(18px, 4vw, 22px);
+            line-height: 1.4;
+            overflow-x: hidden;
+            padding-bottom: 100px;
+            /* Space for selection bar */
+            padding-top: env(safe-area-inset-top);
+        }
+
+        /* Mobile Tap Highlight */
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 8%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+            padding-top: max(1rem, env(safe-area-inset-top));
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--cms-color-darkestGrey);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover {
+            color: var(--cms-color-primary);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 5% 40px;
+            background: linear-gradient(180deg, #f0f7e9 0%, #ffffff 100%);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 8vw, 3.5rem);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 4vw, 1.3rem);
+            color: var(--cms-color-darkGray);
+            max-width: 600px;
+        }
+
+        .gold-text {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* VIP Gallery */
+        .vip-gallery {
+            padding: 60px 8%;
+            background: #fff;
+        }
+
+        .vip-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .vip-item:nth-child(even) {
+            direction: rtl;
+        }
+
+        .vip-item:nth-child(even) .vip-content {
+            direction: ltr;
+        }
+
+        .vip-image-container {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+            transition: var(--transition-smooth);
+        }
+
+        .vip-image-container:hover {
+            transform: translateY(-10px);
+        }
+
+        .vip-image-container img {
+            width: 100%;
+            display: block;
+        }
+
+        .vip-content h2 {
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            margin-bottom: 15px;
+        }
+
+        .vip-content p {
+            color: var(--cms-color-darkGray);
+            font-size: clamp(0.9rem, 3.5vw, 1rem);
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .badge-green {
+            background: var(--cms-color-primary600);
+            color: white;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+        }
+
+        /* Number Grid Style */
+        .number-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .number-box {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 12px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-box);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 80px;
+            overflow: hidden;
+        }
+
+        .number-box:hover {
+            border-color: var(--cms-color-primary);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(115, 194, 58, 0.1);
+        }
+
+        .number-box.selected {
+            border: 2px solid var(--cms-color-primary);
+            background: #f0f9eb;
+        }
+
+        .number-box .phone {
+            font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 2px;
+            white-space: nowrap;
+            letter-spacing: -0.5px;
+        }
+
+        .number-box .type {
+            font-size: 0.75rem;
+            color: #888;
+            font-weight: 400;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--cms-color-primary600);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-action:hover {
+            background: var(--cms-color-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(115, 194, 58, 0.2);
+        }
+
+        .btn-messenger {
+            background: #0084FF;
+        }
+
+        .btn-messenger:hover {
+            background: #0073e6;
+            box-shadow: 0 10px 20px rgba(0, 132, 255, 0.2);
+        }
+
+        /* Collections */
+        .collections {
+            padding: 80px 8%;
+            background: var(--bg-accent);
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .col-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-premium);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .col-img {
+            height: 280px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .col-img img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            transition: transform 0.8s ease;
+        }
+
+        .col-card:hover .col-img img {
+            transform: scale(1.05);
+        }
+
+        .col-info {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .col-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .col-info p {
+            color: var(--cms-color-darkGray);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            text-align: justify;
+        }
+
+        /* Selection Bar */
+        .selection-bar {
+            position: fixed;
+            bottom: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 12px 20px;
+            border-radius: 24px;
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 2000;
+            transition: var(--transition-smooth);
+            width: 92vw;
+            max-width: 500px;
+            border: 1px solid rgba(115, 194, 58, 0.2);
+            margin-bottom: env(safe-area-inset-bottom);
+        }
+
+        .selection-bar.active {
+            bottom: 20px;
+        }
+
+        .selection-number {
+            color: var(--cms-color-primary600);
+            font-weight: 700;
+        }
+
+        footer {
+            background: #111;
+            color: #777;
+            padding: 40px 8%;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 992px) {
+            .navbar {
+                padding: 1rem 5%;
+            }
+
+            .vip-gallery,
+            .collections {
+                padding: 60px 5%;
+            }
+
+            .vip-item {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                margin-bottom: 60px;
+            }
+
+            .vip-item:nth-child(even) {
+                direction: ltr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 140px;
+            }
+
+            .collection-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .number-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .number-box {
+                padding: 10px 4px;
+                min-height: 70px;
+            }
+
+            .number-box .phone {
+                font-size: 0.95rem;
+            }
+
+            .selection-bar {
+                flex-direction: column;
+                border-radius: 20px;
+                text-align: center;
+                gap: 10px;
+                padding: 15px;
+            }
+
+            .btn-action {
+                width: 100%;
+                justify-content: center;
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .col-img {
+                height: 200px;
+            }
+
+            .col-info {
+                padding: 20px;
+            }
+
+            .vip-gallery,
+            .collections {
+                padding: 40px 5%;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-up {
+            animation: fadeInUp 1s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        /* Scroll Reveal */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .reveal-item.visible {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        /* Custom Premium Toast */
+        .toast-notification {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+            z-index: 9999;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .toast-notification.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast-notification i {
+            color: var(--cms-color-primary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-gem" style="color: var(--cms-color-primary);"></i>
+            <span class="gold-text">มหาเบอร์มงคล</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">หน้าแรก</a></li>
+            <li><a href="#vip">VIP คอลเลกชัน</a></li>
+            <li><a href="#life-flip">เบอร์พลิกชีวิต</a></li>
+            <li><a href="#wealth-boost">เบอร์เสริมทรัพย์</a></li>
+        </ul>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <h1 class="animate-up">นิยามใหม่แห่ง <br><span class="gold-text">เบอร์มงคลระดับพรีเมียม</span></h1>
+            <p class="animate-up delay-1">ศาสตร์ตัวเลขชั้นสูง เพื่อเปลี่ยนทุกจังหวะชีวิตให้มั่งคั่งและยั่งยืน</p>
+        </section>
+
+        <!-- VIP Section -->
+        <section id="vip" class="vip-gallery">
+            <!-- กังหันจักรพรรดิ -->
+            <div id="windmill" class="vip-item reveal-item">
+                <div class="vip-image-container"><img src="vip-empire-windmill.png"></div>
+                <div class="vip-content">
+                    <div class="badge-green">เกรด A+++</div>
+                    <h2>“กังหันจักรพรรดิ”</h2>
+                    <p>สัญลักษณ์แห่งอำนาจ วาสนา และการหมุนเวียนทรัพย์ไม่สิ้นสุด ช่วยเสริมความก้าวหน้าในหน้าที่การงาน
+                        เปิดทางการเงินให้ไหลลื่น มั่นคง และยั่งยืน</p>
+                    <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('093-624-2954')"><span class="phone">093-624-2954</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('092-656-2915')"><span class="phone">092-656-2915</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('092-656-3545')"><span class="phone">092-656-3545</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('093-546-9154')"><span class="phone">093-546-9154</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('092-645-4655')"><span class="phone">092-645-4655</span><span class="type">รายเดือน</span></div>
+                    </div>
+                    <div style="font-size: 0.9rem; font-weight: 700; margin-bottom: 20px;">เพียง 199.- | แพ็กเกจ 1,199.-
+                        (ใช้งานต่อเนื่อง 12 เดือน)
+                    </div>
+                    <button class="btn-action" onclick="handleBookClick()">จองเบอร์มงคลนี้ <i
+                            class="fa-solid fa-crown"></i></button>
+                </div>
+            </div>
+
+            <!-- สำเภามั่งคั่ง -->
+            <div id="ship" class="vip-item reveal-item">
+                <div class="vip-image-container"><img src="vip-lucky-number-ship.png"></div>
+                <div class="vip-content">
+                    <div class="badge-green">เกรด A++</div>
+                    <h2>“สำเภามั่งคั่ง”</h2>
+                    <p>รวมคู่เลขมงคลแท้ถึง 7 คู่ ไม่มีคู่เลขเสีย พร้อมเบอร์ระดับโกลเด้นที่ตำแหน่ง 4, 5, 6 และผลรวมดี
+                        ประเมินมูลค่าเบอร์ได้สูงถึง 20,000 บาท</p>
+                    <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('065-959-5416')"><span class="phone">065-959-5416</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-959-5393')"><span class="phone">065-959-5393</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-959-5394')"><span class="phone">065-959-5394</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-959-5423')"><span class="phone">065-959-5423</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-959-5422')"><span class="phone">065-959-5422</span><span class="type">รายเดือน</span></div>
+                    </div>
+                    <div style="font-size: 0.9rem; font-weight: 700; margin-bottom: 20px;">เพียง 199.- | แพ็กเกจ 899.-
+                        (ใช้งานต่อเนื่อง 12 เดือน)
+                    </div>
+                    <button class="btn-action" onclick="handleBookClick()">จองเบอร์มงคลนี้ <i
+                            class="fa-solid fa-ship"></i></button>
+                </div>
+            </div>
+
+            <!-- อาชารุ่งเรือง -->
+            <div id="horse" class="vip-item reveal-item">
+                <div class="vip-image-container"><img src="vip-lucky-number-horse.png"></div>
+                <div class="vip-content">
+                    <div class="badge-green">เกรด A+</div>
+                    <h2>“อาชารุ่งเรือง”</h2>
+                    <p>สัญลักษณ์ของความรวดเร็วและชัยชนะ ช่วยให้การงานรุ่งเรือง ประสบความสำเร็จอย่างรวดเร็ว
+                        มีพลังผู้นำที่โดดเด่น</p>
+                    <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('065-936-9891')"><span class="phone">065-936-9891</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-936-9892')"><span class="phone">065-936-9892</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-936-9897')"><span class="phone">065-936-9897</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-936-9914')"><span class="phone">065-936-9914</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-936-9893')"><span class="phone">065-936-9893</span><span class="type">รายเดือน</span></div>
+                    </div>
+                    <div style="font-size: 0.9rem; font-weight: 700; margin-bottom: 20px;">เพียง 199.- | แพ็กเกจ 699.-
+                        (ใช้งานต่อเนื่อง 12 เดือน)
+                    </div>
+                    <button class="btn-action" onclick="handleBookClick()">จองเบอร์มงคลนี้ <i
+                            class="fa-solid fa-horse"></i></button>
+                </div>
+            </div>
+
+            <!-- กิเลนมหาทรัพย์ -->
+            <div id="kirin" class="vip-item reveal-item">
+                <div class="vip-image-container"><img src="vip-lucky-number-kirin.png"></div>
+                <div class="vip-content">
+                    <div class="badge-green">เกรด A คัดพิเศษ</div>
+                    <h2>“กิเลนมหาทรัพย์”</h2>
+                    <p>กิเลนคือสัญลักษณ์ของความโชคดีและช่วยให้มีความเจริญรุ่งเรืองทั้งในด้านการงานและการเงิน
+                        เบอร์มงคลที่รวมพลังแห่งความมั่งคั่งอย่างลงตัว</p>
+                    <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('084-365-3642')"><span class="phone">084-365-3642</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('080-624-6394')"><span class="phone">080-624-6394</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('098-656-3932')"><span class="phone">098-656-3932</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('061-369-6639')"><span class="phone">061-369-6639</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('098-624-6426')"><span class="phone">098-624-6426</span><span class="type">รายเดือน</span></div>
+                    </div>
+                    <div style="font-size: 0.9rem; font-weight: 700; margin-bottom: 20px;">เพียง 199.- | แพ็กเกจ 499.-
+                        (ใช้งานต่อเนื่อง 12 เดือน)
+                    </div>
+                    <button class="btn-action" onclick="handleBookClick()">จองเบอร์มงคลนี้ <i
+                            class="fa-solid fa-dragon"></i></button>
+                </div>
+            </div>
+
+            <!-- มัจฉามหาโชค -->
+            <div id="fish" class="vip-item reveal-item">
+                <div class="vip-image-container"><img src="vip-lucky-number-fish.png"></div>
+                <div class="vip-content">
+                    <div class="badge-green">เกรด A</div>
+                    <h2>“มัจฉามหาโชค”</h2>
+                    <p>ปลาคือสัญลักษณ์ของความอุดมสมบูรณ์และความมั่งคั่งที่กินไม่หมด
+                        ช่วยเสริมโชคลาภให้ไหลมาเทมาอย่างต่อเนื่องไม่ขาดสาย</p>
+                    <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('062-369-6422')"><span class="phone">062-369-6422</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('098-564-4192')"><span class="phone">098-564-4192</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('098-596-1491')"><span class="phone">098-596-1491</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('098-624-9923')"><span class="phone">098-624-9923</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('098-546-3297')"><span class="phone">098-546-3297</span><span class="type">รายเดือน</span></div>
+                        </div>
+                    <div style="font-size: 0.9rem; font-weight: 700; margin-bottom: 20px;">เพียง 199.- | แพ็กเกจ 399.-
+                        (ใช้งานต่อเนื่อง 12 เดือน)
+                    </div>
+                    <button class="btn-action" onclick="handleBookClick()">จองเบอร์มงคลนี้ <i
+                            class="fa-solid fa-fish"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- เบอร์พลิกชีวิต -->
+        <section id="life-flip" class="collections" style="background: var(--bg-accent);">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h2 style="font-size: 3rem;">เบอร์ <span class="gold-text">พลิกชีวิต</span></h2>
+                <p>เปิดประตูสู่โอกาสใหม่ ด้วยพลังตัวเลขมหาสมบัติ</p>
+            </div>
+            <div class="collection-grid">
+                <!-- ประทานทรัพย์ -->
+                <div class="col-card reveal-item">
+                    <div class="col-img"><img src="prathan-sap-lucky-deva-sim.png"></div>
+                    <div class="col-info">
+                        <div class="badge-green" style="background: var(--gold-gradient);">ประทานทรัพย์</div>
+                        <h3>เทพมหาสมบัติ “ประทานทรัพย์”</h3>
+                        <p>ปลดล็อกพลังทรัพย์ เสริมพลังด้านการเจรจา การค้าขาย และโอกาสทางธุรกิจ ให้เงินหมุนเวียนคล่องตัว
+                            เหมาะสำหรับผู้ที่กำลังสร้างตัวหรือเริ่มต้นธุรกิจ</p>
+                        <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('061-492-6197')"><span class="phone">061-492-6197</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('061-426-9269')"><span class="phone">061-426-9269</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-926-1696')"><span class="phone">065-926-1696</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('061-496-6369')"><span class="phone">061-496-6369</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-632-9891')"><span class="phone">065-632-9891</span><span class="type">รายเดือน</span></div>
+                        </div>
+                        <div style="font-size: 1rem; font-weight: 700; margin-bottom: 20px;">ราคา 199.- | แพ็กเกจ 599.-
+                            (ใช้งานต่อเนื่อง 6 เดือน)
+                        </div>
+                        <button class="btn-action" style="width: 100%; justify-content: center;"
+                            onclick="handleBookClick()">จองเบอร์ประทานทรัพย์ <i
+                                class="fa-solid fa-hand-holding-dollar"></i></button>
+                    </div>
+                </div>
+                <!-- เปิดขุมทรัพย์ -->
+                <div class="col-card reveal-item">
+                    <div class="col-img"><img src="perd-khum-sap-lucky-deva-sim.png"></div>
+                    <div class="col-info">
+                        <div class="badge-green" style="background: #E67E22;">เปิดขุมทรัพย์</div>
+                        <h3>เทพมหาสมบัติ “เปิดขุมทรัพย์”</h3>
+                        <p>ขยายโอกาสความสำเร็จ เปิดขุมทรัพย์แห่งความมั่งคั่ง เสริมพลังการเงิน การลงทุน
+                            และความสำเร็จในธุรกิจขนาดใหญ่ ดึงดูดโอกาสสำคัญและเงินก้อน</p>
+                        <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('081-923-5622')"><span class="phone">081-923-5622</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('081-924-4597')"><span class="phone">081-924-4597</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('081-923-9593')"><span class="phone">081-923-9593</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('081-923-9539')"><span class="phone">081-923-9539</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('081-923-9569')"><span class="phone">081-923-9569</span><span class="type">รายเดือน</span></div>
+                    </div>
+                        <div style="font-size: 1rem; font-weight: 700; margin-bottom: 20px;">ราคา 199.- | แพ็กเกจ 899.-
+                            (ใช้งานต่อเนื่อง 6 เดือน)
+                        </div>
+                        <button class="btn-action" style="width: 100%; justify-content: center;"
+                            onclick="handleBookClick()">จองเบอร์เปิดขุมทรัพย์ <i class="fa-solid fa-vault"></i></button>
+                    </div>
+                </div>
+                <!-- พลังความสำเร็จ -->
+                <div class="col-card reveal-item">
+                    <div class="col-img"><img src="lucky-number-nitikrit-power-of-success.png"></div>
+                    <div class="col-info">
+                        <div class="badge-green">อ.นิติกฤต</div>
+                        <h3>“พลังความสำเร็จ”</h3>
+                        <p>เบอร์เพื่อความสำเร็จด้านการงาน เกิดสติปัญญาในการใช้ชีวิตและสามารถแก้ไขสิ่งต่างๆ
+                            ได้เป็นอย่างดี พลิกวิกฤตให้เป็นโอกาส</p>
+                        <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('065-551-4793')"><span class="phone">065-551-4793</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('098-692-2661')"><span class="phone">098-692-2661</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-553-6369')"><span class="phone">065-553-6369</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('093-141-6422')"><span class="phone">093-141-6422</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('098-653-6195')"><span class="phone">098-653-6195</span><span class="type">รายเดือน</span></div>
+                    </div>
+                        <div style="font-size: 1rem; font-weight: 700; margin-bottom: 20px;">ราคา 199.- | แพ็กเกจ 399.-
+                            (ใช้งานต่อเนื่อง 6 เดือน)
+                        </div>
+                        <button class="btn-action" style="width: 100%; justify-content: center;"
+                            onclick="handleBookClick()">จองเบอร์ความสำเร็จ <i class="fa-solid fa-star"></i></button>
+                    </div>
+                </div>
+                <!-- เลขกวักทรัพย์ -->
+                <div class="col-card reveal-item">
+                    <div class="col-img"><img src="lucky-number-nitikrit-wealth-taking-number.png"></div>
+                    <div class="col-info">
+                        <div class="badge-green">อ.นิติกฤต</div>
+                        <h3>“เลขกวักทรัพย์”</h3>
+                        <p>เสริมการเงิน เมตตามหานิยม ธุรกิจรุ่งเรืองมั่งคั่ง มีวาจาเป็นทรัพย์ ผู้ใหญ่เมตตาอุปถัมภ์
+                            และมีผลดีในด้านความรัก</p>
+                        <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('065-236-4282')"><span class="phone">065-236-4282</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-236-4228')"><span class="phone">065-236-4228</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-236-2823')"><span class="phone">065-236-2823</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('064-932-6693')"><span class="phone">064-932-6693</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-236-4287')"><span class="phone">065-236-4287</span><span class="type">รายเดือน</span></div>
+                    </div>
+                        <div style="font-size: 1rem; font-weight: 700; margin-bottom: 20px;">ราคา 199.- | แพ็กเกจ 699.-
+                            (ใช้งานต่อเนื่อง 6 เดือน)
+                        </div>
+                        <button class="btn-action" style="width: 100%; justify-content: center;"
+                            onclick="handleBookClick()">จองเบอร์กวักทรัพย์ <i class="fa-solid fa-coins"></i></button>
+                    </div>
+                </div>
+                <!-- โชคลาภ เงินก้อนใหญ่ -->
+                <div class="col-card reveal-item">
+                    <div class="col-img"><img src="lucky-number-nitikrit-big-money-fortune.png"></div>
+                    <div class="col-info">
+                        <div class="badge-green">อ.นิติกฤต</div>
+                        <h3>“โชคลาภ เงินก้อนใหญ่”</h3>
+                        <p>กลุ่มเบอร์เสริมการเงินที่ได้รับความนิยมที่สุด เป็นเลขแห่งอำนาจ วาสนา บารมี
+                            และให้โชคลาภก้อนใหญ่อยู่เสมอ</p>
+                        <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('093-353-6353')"><span class="phone">093-353-6353</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('093-359-4228')"><span class="phone">093-359-4228</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('093-359-2294')"><span class="phone">093-359-2294</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-329-7919')"><span class="phone">065-329-7919</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('092-963-6979')"><span class="phone">092-963-6979</span><span class="type">รายเดือน</span></div>
+                    </div>
+                        <div style="font-size: 1rem; font-weight: 700; margin-bottom: 20px;">ราคา 199.- | แพ็กเกจ 899.-
+                            (ใช้งานต่อเนื่อง 6 เดือน)
+                        </div>
+                        <button class="btn-action" style="width: 100%; justify-content: center;"
+                            onclick="handleBookClick()">จองเบอร์โชคลาภ <i
+                                class="fa-solid fa-money-bill-trend-up"></i></button>
+                    </div>
+                </div>
+
+                <!-- เบอร์เลขลิขิต ไตรลักษณ์ -->
+                <div class="col-card reveal-item">
+                    <div class="col-img"><img src="premium-angel-triluck.png"></div>
+                    <div class="col-info">
+                        <div class="badge-green" style="background: #9B59B6;">ไตรลักษณ์</div>
+                        <h3>เบอร์เลขลิขิต “ไตรลักษณ์”</h3>
+                        <p style="font-size: 0.85rem; line-height: 1.4; text-align: left;">
+                            <strong>งานเด่น เงินล้น รักรุ่ง สามประสาน</strong><br>
+                            ซิมพิเศษสร้างสมดุลให้กับชีวิตด้วยพลังของตัวเลขที่สอดรับสนับสนุนกันใน 3 เรื่องหลัก
+                            การงานเต็มเปี่ยมด้วยปัญญาและความคิดสร้างสรรค์ เสริมพลังการเงินหลั่งไหลต่อเนื่องไม่ขาดสาย
+                            พร้อมพลังความรักความน่ารัก เสน่ห์เมตตาสมบูรณ์แบบ
+                        </p>
+                        <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('092-246-4162')"><span class="phone">092-246-4162</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('092-246-6326')"><span class="phone">092-246-6326</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('081-149-6155')"><span class="phone">081-149-6155</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('098-351-9241')"><span class="phone">098-351-9241</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('092-246-4928')"><span class="phone">092-246-4928</span><span class="type">รายเดือน</span></div>
+                        </div>
+                        <div style="font-size: 1rem; font-weight: 700; margin-bottom: 20px;">ราคา 199.- | แพ็กเกจ 699.-
+                            (ใช้งานต่อเนื่อง 6 เดือน)
+                        </div>
+                        <button class="btn-action" style="width: 100%; justify-content: center;"
+                            onclick="handleBookClick()">จองเบอร์ไตรลักษณ์ <i
+                                class="fa-solid fa-scale-balanced"></i></button>
+                    </div>
+                </div>
+
+                <!-- เบอร์เลขลิขิต เศรษฐี ราชาโชค -->
+                <div class="col-card reveal-item">
+                    <div class="col-img"><img src="lucky-sim-por.png"></div>
+                    <div class="col-info">
+                        <div class="badge-green" style="background: #E67E22;">อ.ปอ ลิขิตชีวิต</div>
+                        <h3>เบอร์เลขลิขิต “เศรษฐี ราชาโชค”</h3>
+                        <p style="font-size: 0.85rem; line-height: 1.4; text-align: left;">
+                            <strong>เสริมดวงพุ่งทะยานก้าวกระโดด โดย อ.ปอ</strong><br>
+                            เปิดโอกาสให้ชีวิตเติบโตอย่างรวดเร็ว มีผู้ใหญ่คอยอุปถัมภ์ค้ำชู
+                            ดวงอยู่ในช่วงขาขึ้นอย่างมั่นคงและโดดเด่น มีจังหวะรับทรัพย์และโชคลาภต่อเนื่อง
+                            ยกระดับฐานะความเป็นอยู่สู่ความร่ำรวยด้วยพลังราชาโชคแท้
+                        </p>
+                        <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('080-156-4693')"><span class="phone">080-156-4693</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('080-149-6656')"><span class="phone">080-149-6656</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('080-195-5449')"><span class="phone">080-195-5449</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('081-964-1962')"><span class="phone">081-964-1962</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('080-196-5966')"><span class="phone">080-196-5966</span><span class="type">รายเดือน</span></div>
+                        </div>
+                        <div style="font-size: 1rem; font-weight: 700; margin-bottom: 20px;">ราคา 199.- | แพ็กเกจ 499.-
+                            (ใช้งานต่อเนื่อง 6 เดือน)
+                        </div>
+                        <button class="btn-action" style="width: 100%; justify-content: center;"
+                            onclick="handleBookClick()">จองเบอร์ราชาโชค <i class="fa-solid fa-gem"></i></button>
+                    </div>
+                </div>
+
+                <!-- พลังปัญญา อัปเกรด -->
+                <div class="col-card reveal-item">
+                    <div class="col-img"><img src="lucky-sim-nitikrit-upgrade-intelligence-power.png"></div>
+                    <div class="col-info">
+                        <div class="badge-green" style="background: #3498DB;">ซิมใหม่</div>
+                        <h3>เบอร์พลิกชีวิต “พลังปัญญา อัปเกรด”</h3>
+                        <p style="font-size: 0.85rem; line-height: 1.4; text-align: left;">
+                            <strong>เลขมงคลคัดพิเศษสำหรับเด็กยุคใหม่ ที่เติบโตไปพร้อมโลก AI และเทคโนโลยี</strong><br>
+                            เสริมการเรียนรู้ การคิดวิเคราะห์ สมาธิ ความจำ และความคิดสร้างสรรค์ พร้อมคู่เลขสริมพลังให้ผู้ใหญ่ ครูอาจารย์สนับสนุนโอกาสที่ดี เหมาะสำหรับวัยเรียนที่ต้องการความโดดเด่นด้านการเรียน การสอบ และกิจกรรมต่างๆ พร้อมเสริมความมั่นใจ บุคลิก และการสื่อสาร
+                        </p>
+                        <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('083-153-5914')"><span class="phone">083-153-5914</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('083-154-9199')"><span class="phone">083-154-9199</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('083-153-5142')"><span class="phone">083-153-5142</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('083-159-1592')"><span class="phone">083-159-1592</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('083-153-9141')"><span class="phone">083-153-9141</span><span class="type">รายเดือน</span></div>
+                        </div>
+                        <div style="font-size: 1rem; font-weight: 700; margin-bottom: 20px;">ราคาซิม 99.- | แพ็กเกจ 499.-
+                            (ใช้งานต่อเนื่อง 12 เดือน)
+                        </div>
+                        <button class="btn-action" style="width: 100%; justify-content: center;"
+                            onclick="handleBookClick()">จองเบอร์พลังปัญญา <i class="fa-solid fa-graduation-cap"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- เบอร์เสริมทรัพย์ -->
+        <section id="wealth-boost" class="collections" style="background: #fff;">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h2 style="font-size: 3rem;">เบอร์ <span class="gold-text">เสริมทรัพย์</span></h2>
+                <p>พลังแห่งดวงดาวที่คัดสรรมาเพื่อความสำเร็จเฉพาะทาง</p>
+            </div>
+            <div class="collection-grid">
+                <!-- พลังอาทิตย์ -->
+                <div class="col-card reveal-item">
+                    <div class="col-img"><img src="lucky-number-man-karin-sun.png"></div>
+                    <div class="col-info">
+                        <div class="badge-green" style="background: var(--gold-gradient);">พลังอาทิตย์</div>
+                        <h3>เสริมทรัพย์ “พลังอาทิตย์”</h3>
+                        <p>เสริมพลังอำนาจ ความสำเร็จ ความรุ่งเรืองทางการงานและการเงิน
+                            ส่งเสริมความก้าวหน้าและความน่าเชื่อถือ โดดเด่นด้านบริหารและการเป็นผู้นำ</p>
+                        <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('065-262-8235')"><span class="phone">065-262-8235</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('062-169-7826')"><span class="phone">062-169-7826</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-262-2414')"><span class="phone">065-262-2414</span><span class="type">รายเดือน</span></div>
+                    </div>
+                        <div style="font-size: 1rem; font-weight: 700; margin-bottom: 20px;">ราคา 199.- | แพ็กเกจ 699.-
+                            (ใช้งานต่อเนื่อง 6 เดือน)
+                        </div>
+                        <button class="btn-action" style="width: 100%; justify-content: center;"
+                            onclick="handleBookClick()">จองเบอร์พลังอาทิตย์ <i class="fa-solid fa-sun"></i></button>
+                    </div>
+                </div>
+                <!-- พลังจันทรา -->
+                <div class="col-card reveal-item">
+                    <div class="col-img"><img src="lucky-number-man-karin-moon.png"></div>
+                    <div class="col-info">
+                        <div class="badge-green" style="background: #4A90E2;">พลังจันทรา</div>
+                        <h3>เสริมทรัพย์ “พลังจันทรา”</h3>
+                        <p>เสริมเสน่ห์และแรงดึงดูด ช่วยเพิ่มออร่าให้เป็นที่รู้จัก พูดแล้วน่าฟัง ดึงดูดผู้ติดตาม
+                            เปล่งประกายบนทุกแพลตฟอร์ม เหมาะสำหรับอินฟลูเอนเซอร์</p>
+                        <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('062-162-4291')"><span class="phone">062-162-4291</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('062-161-9228')"><span class="phone">062-161-9228</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('062-162-6932')"><span class="phone">062-162-6932</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('062-161-9891')"><span class="phone">062-161-9891</span><span class="type">รายเดือน</span></div>
+                    </div>
+                        <div style="font-size: 1rem; font-weight: 700; margin-bottom: 20px;">ราคา 199.- | แพ็กเกจ 499.-
+                            (ใช้งานต่อเนื่อง 6 เดือน)
+                        </div>
+                        <button class="btn-action" style="width: 100%; justify-content: center;"
+                            onclick="handleBookClick()">จองเบอร์พลังจันทรา <i class="fa-solid fa-moon"></i></button>
+                    </div>
+                </div>
+                <!-- ความรุ่งเรือง มั่งคั่ง (399) -->
+                <div class="col-card reveal-item">
+                    <div class="col-img"><img src="lucky-money-wealth.png"></div>
+                    <div class="col-info">
+                        <div class="badge-green" style="background: #E67E22;">รวย+ดี</div>
+                        <h3>“ความรุ่งเรือง มั่งคั่ง” (399.-)</h3>
+                        <p>เสริมพลังบวกด้านความร่ำรวยและชีวิตดีแบบคูณสอง
+                            ช่วยเสริมโชคลาภและการเงินให้เห็นผลเร็วขึ้นแบบเท่าตัว ได้รับการสนับสนุนจากผู้ใหญ่</p>
+                        <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('065-935-3650')"><span class="phone">065-935-3650</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-915-1552')"><span class="phone">065-915-1552</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-915-1550')"><span class="phone">065-915-1550</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-915-5638')"><span class="phone">065-915-5638</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-935-8836')"><span class="phone">065-935-8836</span><span class="type">รายเดือน</span></div>
+                    </div>
+                        <div style="font-size: 1rem; font-weight: 700; margin-bottom: 20px;">ราคา 199.- | แพ็กเกจ 399.-
+                            (ต่อเนื่อง 6 เดือน)
+                        </div>
+                        <button class="btn-action" style="width: 100%; justify-content: center;"
+                            onclick="handleBookClick()">จองเบอร์มั่งคั่ง <i class="fa-solid fa-coins"></i></button>
+                    </div>
+                </div>
+
+                <!-- ร่ำรวย และรักรุ่ง (399) -->
+                <div class="col-card reveal-item">
+                    <div class="col-img"><img src="lucky-money-love.png"></div>
+                    <div class="col-info">
+                        <div class="badge-green" style="background: #FF6B6B;">รัก & รวย</div>
+                        <h3>“ร่ำรวย และรักรุ่ง” (399.-)</h3>
+                        <p>เสริมพลังบวกด้านความรักและการเงิน เพิ่มเสน่ห์ ความโรแมนติก ความอ่อนโยน และทักษะทางสังคม
+                            เงินทองไหลมาเทมา หนี้สินหมดสิ้น</p>
+                        <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('065-924-6550')"><span class="phone">065-924-6550</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-964-9523')"><span class="phone">065-964-9523</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-964-6390')"><span class="phone">065-964-6390</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-969-6326')"><span class="phone">065-969-6326</span><span class="type">รายเดือน</span></div>
+                    </div>
+                        <div style="font-size: 1rem; font-weight: 700; margin-bottom: 20px;">ราคา 199.- | แพ็กเกจ 399.-
+                            (ต่อเนื่อง 6 เดือน)
+                        </div>
+                        <button class="btn-action" style="width: 100%; justify-content: center;"
+                            onclick="handleBookClick()">จองเบอร์รักรุ่ง <i class="fa-solid fa-heart"></i></button>
+                    </div>
+                </div>
+
+                <!-- ร่ำรวย และรักรุ่ง (699) -->
+                <div class="col-card reveal-item">
+                    <div class="col-img"><img src="pretty-lucky-money-love699.png"></div>
+                    <div class="col-info">
+                        <div class="badge-green" style="background: #FF6B6B;">รัก & รวย</div>
+                        <h3>“ร่ำรวย และรักรุ่ง” (699.-)</h3>
+                        <p>เสริมพลังบวกด้านความรักและการเงิน เพิ่มเสน่ห์ ความโรแมนติก ความอ่อนโยน และทักษะทางสังคม
+                            เงินทองไหลมาเทมา หนี้สินหมดสิ้น</p>
+                        <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('080-059-4466')"><span class="phone">080-059-4466</span><span class="type">รายเดือน</span></div>
+                    </div>
+                        <div style="font-size: 1rem; font-weight: 700; margin-bottom: 20px;">ราคา 199.- | แพ็กเกจ 699.-
+                            (ต่อเนื่อง 6 เดือน)
+                        </div>
+                        <button class="btn-action" style="width: 100%; justify-content: center;"
+                            onclick="handleBookClick()">จองเบอร์รักรุ่ง <i class="fa-solid fa-heart"></i></button>
+                    </div>
+                </div>
+
+                <!-- สุขภาพดี และงานเด่น (399) -->
+                <div class="col-card reveal-item">
+                    <div class="col-img"><img src="lucky-health-work.png"></div>
+                    <div class="col-info">
+                        <div class="badge-green" style="background: #2ECC71;">สุขภาพ & งาน</div>
+                        <h3>“สุขภาพดี และงานเด่น” (399.-)</h3>
+                        <p>เสริมพลังบวกด้านสุขภาพและการงาน ปราศจากเลขก่อโรคภัย ช่วยให้ร่างกายแข็งแรง งานลุล่วง
+                            และมีมิตรที่ดีคอยสนับสนุน</p>
+                        <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('061-254-9590')"><span class="phone">061-254-9590</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('062-259-5994')"><span class="phone">062-259-5994</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('062-259-4290')"><span class="phone">062-259-4290</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-394-7951')"><span class="phone">065-394-7951</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-393-5958')"><span class="phone">065-393-5958</span><span class="type">รายเดือน</span></div>
+                    </div>
+                        <div style="font-size: 1rem; font-weight: 700; margin-bottom: 20px;">ราคา 199.- | แพ็กเกจ 399.-
+                            (ต่อเนื่อง 6 เดือน)
+                        </div>
+                        <button class="btn-action" style="width: 100%; justify-content: center;"
+                            onclick="handleBookClick()">จองเบอร์สุขภาพดี <i
+                                class="fa-solid fa-staff-snake"></i></button>
+                    </div>
+                </div>
+
+                <!-- งานเด่น และปัญญาดี (399) -->
+                <div class="col-card reveal-item">
+                    <div class="col-img"><img src="lucky-work-learn.png"></div>
+                    <div class="col-info">
+                        <div class="badge-green" style="background: #9B59B6;">งาน & ปัญญา</div>
+                        <h3>“งานเด่น และปัญญาดี” (399.-)</h3>
+                        <p>เสริมศักยภาพการทำงานและประสิทธิภาพการเรียน เสริมสติปัญญาและไหวพริบให้เป็นเลิศ
+                            เหมาะสำหรับวัยเรียนและวัยทำงาน</p>
+                        <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('065-414-1938')"><span class="phone">065-414-1938</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-414-4909')"><span class="phone">065-414-4909</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-414-4938')"><span class="phone">065-414-4938</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('098-254-1423')"><span class="phone">098-254-1423</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('061-419-2532')"><span class="phone">061-419-2532</span><span class="type">รายเดือน</span></div>
+                    </div>
+                        <div style="font-size: 1rem; font-weight: 700; margin-bottom: 20px;">ราคา 199.- | แพ็กเกจ 399.-
+                            (ต่อเนื่อง 6 เดือน)
+                        </div>
+                        <button class="btn-action" style="width: 100%; justify-content: center;"
+                            onclick="handleBookClick()">จองเบอร์ปัญญาดี <i
+                                class="fa-solid fa-graduation-cap"></i></button>
+                    </div>
+                </div>
+
+                <!-- งานเด่น และปัญญาดี (699) -->
+                <div class="col-card reveal-item">
+                    <div class="col-img"><img src="pretty-lucky-work-learn699.png"></div>
+                    <div class="col-info">
+                        <div class="badge-green" style="background: #9B59B6;">งาน & ปัญญา</div>
+                        <h3>“งานเด่น และปัญญาดี” (699.-)</h3>
+                        <p>เสริมศักยภาพการทำงานและประสิทธิภาพการเรียน เสริมสติปัญญาและไหวพริบให้เป็นเลิศ
+                            เหมาะสำหรับวัยเรียนและวัยทำงาน</p>
+                        <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('080-059-5445')"><span class="phone">080-059-5445</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('080-059-4455')"><span class="phone">080-059-4455</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('080-059-2299')"><span class="phone">080-059-2299</span><span class="type">รายเดือน</span></div>
+                    </div>
+                        <div style="font-size: 1rem; font-weight: 700; margin-bottom: 20px;">ราคา 199.- | แพ็กเกจ 699.-
+                            (ต่อเนื่อง 6 เดือน)
+                        </div>
+                        <button class="btn-action" style="width: 100%; justify-content: center;"
+                            onclick="handleBookClick()">จองเบอร์ปัญญาดี <i
+                                class="fa-solid fa-graduation-cap"></i></button>
+                    </div>
+                </div>
+
+                <!-- ซิมเบอร์ตอง ผลรวมดี -->
+                <div class="col-card reveal-item">
+                    <div class="col-img"><img src="triple-number.png"></div>
+                    <div class="col-info">
+                        <div class="badge-green" style="background: var(--cms-color-primary);">ตองเด่น</div>
+                        <h3>ซิมรายเดือน “ซิมเบอร์ตอง ผลรวมดี”</h3>
+                        <p style="font-size: 0.85rem; line-height: 1.4; text-align: left;">
+                            <strong>โดดเด่นเหนือระดับ จำง่าย ทรงพลัง</strong><br>
+                            เลขท้ายตอง 3 ตัวเรียงกันสวยงามสะดุดตา ช่วยสร้างความจดจำอันเป็นเลิศ
+                            เสริมภาพลักษณ์และความน่าเชื่อถือทางธุรกิจให้ดูดีอย่างเป็นสากล
+                            มาพร้อมผลรวมดีเยี่ยมที่คัดสรรมาเป็นพิเศษ
+                        </p>
+                        <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('098-517-4222')"><span class="phone">098-517-4222</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('098-451-4333')"><span class="phone">098-451-4333</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('098-595-2111')"><span class="phone">098-595-2111</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('093-714-8666')"><span class="phone">093-714-8666</span><span class="type">รายเดือน</span></div>
+                        </div>
+                        <div style="font-size: 1rem; font-weight: 700; margin-bottom: 20px;">ราคา 199.- | แพ็กเกจ 899.-
+                            (ใช้งานต่อเนื่อง 6 เดือน)
+                        </div>
+                        <button class="btn-action" style="width: 100%; justify-content: center;"
+                            onclick="handleBookClick()">จองซิมเบอร์ตอง <i class="fa-solid fa-arrow-up-9-1"></i></button>
+                    </div>
+                </div>
+
+                <!-- ซิมเลขเบิ้ล ผลรวมดี -->
+                <div class="col-card reveal-item">
+                    <div class="col-img"><img src="double-number.png"></div>
+                    <div class="col-info">
+                        <div class="badge-green" style="background: #FF6B6B;">เบิ้ลคู่รัก</div>
+                        <h3>ซิมรายเดือน “ซิมเลขเบิ้ล ผลรวมดี”</h3>
+                        <p style="font-size: 0.85rem; line-height: 1.4; text-align: left;">
+                            <strong>เป็นมิตร สื่อสารง่าย คล่องตัว</strong><br>
+                            รวมชุดเบอร์โทรศัพท์ที่ออกแบบมาอย่างสวยงามจำง่ายด้วยตัวเลขคู่เบิ้ลที่จัดตำแหน่งอย่างสมดุล
+                            ส่งเสริมมิตรภาพ ความเมตตา
+                            และความลื่นไหลราบรื่นในการติดต่อสื่อสารทางธุรกิจและการใช้ชีวิตประจำวัน
+                        </p>
+                        <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('062-185-2288')"><span class="phone">062-185-2288</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('062-185-7474')"><span class="phone">062-185-7474</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('062-185-6116')"><span class="phone">062-185-6116</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('062-186-2992')"><span class="phone">062-186-2992</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('062-185-5775')"><span class="phone">062-185-5775</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('061-357-4446')"><span class="phone">061-357-4446</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('061-128-7771')"><span class="phone">061-128-7771</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('061-143-8887')"><span class="phone">061-143-8887</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('062-984-5557')"><span class="phone">062-984-5557</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('093-691-6668')"><span class="phone">093-691-6668</span><span class="type">รายเดือน</span></div>
+                        </div>
+                        <div style="font-size: 1rem; font-weight: 700; margin-bottom: 20px;">ราคา 199.- | แพ็กเกจ 699.-
+                            (ใช้งานต่อเนื่อง 6 เดือน)
+                        </div>
+                        <button class="btn-action" style="width: 100%; justify-content: center;"
+                            onclick="handleBookClick()">จองซิมเลขเบิ้ล <i class="fa-solid fa-clone"></i></button>
+                    </div>
+                </div>
+
+                <!-- เบอร์สวย VIP เลขท้ายเหมือนกัน -->
+                <div class="col-card reveal-item">
+                    <div class="col-img"><img src="VIPNumber_Time1666193206943.png"></div>
+                    <div class="col-info">
+                        <div class="badge-green" style="background: var(--gold-gradient);">5G VIP Ultra</div>
+                        <h3>“เบอร์สวย VIP เลขท้ายโฟร์”</h3>
+                        <p style="font-size: 0.85rem; line-height: 1.4; text-align: left;">
+                            <strong>เสริมบารมีขั้นสูงสุดด้วยเบอร์สวยระดับโฟร์ตอง</strong><br>
+                            • รูปแบบ 0000-4444: สมัครแพ็กเกจ VIP 1,999.- (ต่อเนื่อง 36 เดือน)<br>
+                            • รูปแบบ 5555-9999: สมัครแพ็กเกจ VIP 2,999.- (ต่อเนื่อง 36 เดือน)<br>
+                            <span style="color: #e74c3c; font-weight: bold;">*เนื่องจากเบอร์มีจำนวนจำกัด
+                                ขอสงวนสิทธิ์มาทำรายการและเซ็นสัญญาที่สาขาเท่านั้น</span>
+                        </p>
+                        <div class="number-grid">
+                            <div class="number-box" onclick="selectNumber('092-918-1111')"><span class="phone">092-918-1111</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('093-103-1111')"><span class="phone">093-103-1111</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('093-531-2222')"><span class="phone">093-531-2222</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('098-107-5555')"><span class="phone">098-107-5555</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('098-672-7777')"><span class="phone">098-672-7777</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('062-203-7777')"><span class="phone">062-203-7777</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('062-318-7777')"><span class="phone">062-318-7777</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('065-045-2222')"><span class="phone">065-045-2222</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('082-830-1111')"><span class="phone">082-830-1111</span><span class="type">รายเดือน</span></div>
+                            <div class="number-box" onclick="selectNumber('092-612-4444')"><span class="phone">092-612-4444</span><span class="type">รายเดือน</span></div>
+                        </div>
+                        <div style="font-size: 1rem; font-weight: 700; margin-bottom: 20px;">แพ็กเกจ 1,999.- / 2,999.-
+                            (ใช้งานต่อเนื่อง 36 เดือน)
+                        </div>
+                        <button class="btn-action"
+                            style="width: 100%; justify-content: center; background: #333; border: 1px solid #555;"
+                            onclick="handleBookClick()">ติดต่อจองที่สาขา <i
+                                class="fa-solid fa-building-columns"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Selection Bar -->
+    <div id="selectionBar" class="selection-bar">
+        <div class="selection-text">เบอร์ที่เลือก: <span id="selectedDisplay" class="selection-number">-</span></div>
+        <button class="btn-action btn-messenger" onclick="sendToMessenger()">
+            <i class="fa-brands fa-facebook-messenger"></i> จองผ่าน Messenger
+        </button>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 มหาเบอร์มงคล | นิยามความสมบูรณ์แบบแห่งตัวเลขมงคล @AIS SHOP ZEER RANGSIT</p>
+    </footer>
+
+    <script>
+        let currentSelected = '';
+        function selectNumber(num) {
+            currentSelected = num;
+            document.getElementById('selectedDisplay').innerText = num;
+            document.querySelectorAll('.number-box').forEach(box => {
+                box.classList.remove('selected');
+                if (box.querySelector('.phone').innerText === num) { box.classList.add('selected'); }
+            });
+            document.getElementById('selectionBar').classList.add('active');
+        }
+        function handleBookClick() {
+            if (!currentSelected) {
+                alert('กรุณาเลือกเบอร์ที่ต้องการก่อนครับ');
+                // Scroll to the first number grid if nothing selected
+                document.getElementById('vip').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            sendToMessenger();
+        }
+        function sendToMessenger() {
+            if (!currentSelected) { alert('กรุณาเลือกเบอร์ก่อนครับ'); return; }
+
+            const rawMessage = `สนใจจองเบอร์มงคล: ${currentSelected}`;
+
+            // 1. Copy text to clipboard automatically for easy pasting on mobile
+            copyTextToClipboard(rawMessage);
+
+            // 2. Show a beautiful custom toast notification
+            showToast(`คัดลอกเบอร์ ${currentSelected} เรียบร้อย! สามารถกดวางในแชทได้ทันทีครับ`);
+
+            // 3. Prepare Messenger URL with ?ref= and ?text=
+            const refParam = encodeURIComponent(currentSelected);
+            const message = encodeURIComponent(rawMessage);
+            const messengerUrl = `https://m.me/110564000586187?ref=${refParam}&text=${message}`;
+
+            // 4. Redirect after a tiny delay so they can see the toast
+            setTimeout(() => {
+                window.open(messengerUrl, '_blank');
+            }, 800);
+        }
+
+        function copyTextToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).catch(err => {
+                    fallbackCopyTextToClipboard(text);
+                });
+            } else {
+                fallbackCopyTextToClipboard(text);
+            }
+        }
+
+        function fallbackCopyTextToClipboard(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed"; // Avoid scrolling to bottom
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.error('Fallback copy failed', err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function showToast(message) {
+            // Remove existing toast if any
+            const existingToast = document.querySelector('.toast-notification');
+            if (existingToast) { existingToast.remove(); }
+
+            // Create toast element
+            const toast = document.createElement('div');
+            toast.className = 'toast-notification';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${message}</span>`;
+            document.body.appendChild(toast);
+
+            // Trigger reflow to enable transition
+            toast.offsetHeight;
+
+            // Show toast
+            toast.classList.add('show');
+
+            // Hide and remove toast after 3.5 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => { toast.remove(); }, 400);
+            }, 3500);
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const revealItems = document.querySelectorAll('.reveal-item');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            revealItems.forEach(el => observer.observe(el));
+
+            // Safety Fallback: Reveal all items after 2 seconds if observer fails or images are stuck
+            setTimeout(() => {
+                revealItems.forEach(el => el.classList.add('visible'));
+            }, 2000);
+        });
+    </script>
+</body>
+
+</html>
